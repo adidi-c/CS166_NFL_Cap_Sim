@@ -1,0 +1,360 @@
+Pager usage is off.
+SET
+=== A. Q4, one team (KC 2026) ===
+                                                                                     QUERY PLAN                         
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=1007606.07..1007606.24 rows=69 width=39) (actual time=258.353..258.358 rows=18.00 loops=1)
+   Sort Key: cy.cap_number DESC
+   Sort Method: quicksort  Memory: 26kB
+   Buffers: shared hit=896035
+   ->  Nested Loop  (cost=0.87..1007603.96 rows=69 width=39) (actual time=2.854..258.305 rows=18.00 loops=1)
+         Buffers: shared hit=896035
+         ->  Nested Loop  (cost=0.59..783981.36 rows=69 width=23) (actual time=1.527..239.120 rows=18.00 loops=1)
+               Buffers: shared hit=831001
+               ->  Index Scan using ix_contract_year_team_season on contract_year cy  (cost=0.29..782803.45 rows=161 width=17) (actual time=1.514..238.947 rows=91.00 loops=1)
+                     Index Cond: (((team_id)::text = 'KC'::text) AND (season = 2026))
+                     Filter: ((cap_number)::numeric > (SubPlan 3))
+                     Rows Removed by Filter: 369
+                     Index Searches: 1
+                     Buffers: shared hit=830728
+                     SubPlan 3
+                       ->  Aggregate  (cost=1620.26..1620.27 rows=1 width=32) (actual time=0.518..0.518 rows=1.00 loops=460)
+                             Buffers: shared hit=830300
+                             ->  Nested Loop  (cost=6.12..1620.10 rows=64 width=8) (actual time=0.036..0.514 rows=78.00 loops=460)
+                                   Buffers: shared hit=830300
+                                   ->  Bitmap Heap Scan on contract_year cy2_2  (cost=5.83..513.60 rows=150 width=12) (actual time=0.033..0.140 rows=460.00 loops=460)
+                                         Recheck Cond: (((team_id)::text = (cy.team_id)::text) AND (season = cy.season))
+                                         Heap Blocks: exact=194580
+                                         Buffers: shared hit=195500
+                                         ->  Bitmap Index Scan on ix_contract_year_team_season  (cost=0.00..5.79 rows=150 width=0) (actual time=0.014..0.014 rows=460.00 loops=460)
+                                               Index Cond: (((team_id)::text = (cy.team_id)::text) AND (season = cy.season))
+                                               Index Searches: 460
+                                               Buffers: shared hit=920
+                                   ->  Index Scan using contract_pkey on contract c2_2  (cost=0.29..7.38 rows=1 width=4) (actual time=0.001..0.001 rows=0.17 loops=211600)
+                                         Index Cond: (contract_id = cy2_2.contract_id)
+                                         Filter: (NOT is_synthetic)
+                                         Rows Removed by Filter: 1
+                                         Index Searches: 211600
+                                         Buffers: shared hit=634800
+               ->  Index Scan using contract_pkey on contract c  (cost=0.29..7.32 rows=1 width=14) (actual time=0.001..0.001 rows=0.20 loops=91)
+                     Index Cond: (contract_id = cy.contract_id)
+                     Filter: (NOT is_synthetic)
+                     Rows Removed by Filter: 1
+                     Index Searches: 91
+                     Buffers: shared hit=273
+         ->  Index Scan using player_pkey on player p  (cost=0.29..0.35 rows=1 width=25) (actual time=0.005..0.005 rows=1.00 loops=18)
+               Index Cond: ((player_id)::text = (c.player_id)::text)
+               Index Searches: 18
+               Buffers: shared hit=54
+         SubPlan 1
+           ->  Aggregate  (cost=1620.26..1620.28 rows=1 width=8) (actual time=0.530..0.530 rows=1.00 loops=18)
+                 Buffers: shared hit=32490
+                 ->  Nested Loop  (cost=6.12..1620.10 rows=64 width=8) (actual time=0.038..0.525 rows=78.00 loops=18)
+                       Buffers: shared hit=32490
+                       ->  Bitmap Heap Scan on contract_year cy2  (cost=5.83..513.60 rows=150 width=12) (actual time=0.035..0.147 rows=460.00 loops=18)
+                             Recheck Cond: (((team_id)::text = (cy.team_id)::text) AND (season = cy.season))
+                             Heap Blocks: exact=7614
+                             Buffers: shared hit=7650
+                             ->  Bitmap Index Scan on ix_contract_year_team_season  (cost=0.00..5.79 rows=150 width=0) (actual time=0.015..0.015 rows=460.00 loops=18)
+                                   Index Cond: (((team_id)::text = (cy.team_id)::text) AND (season = cy.season))
+                                   Index Searches: 18
+                                   Buffers: shared hit=36
+                       ->  Index Scan using contract_pkey on contract c2  (cost=0.29..7.38 rows=1 width=4) (actual time=0.001..0.001 rows=0.17 loops=8280)
+                             Index Cond: (contract_id = cy2.contract_id)
+                             Filter: (NOT is_synthetic)
+                             Rows Removed by Filter: 1
+                             Index Searches: 8280
+                             Buffers: shared hit=24840
+         SubPlan 2
+           ->  Aggregate  (cost=1620.26..1620.28 rows=1 width=8) (actual time=0.526..0.526 rows=1.00 loops=18)
+                 Buffers: shared hit=32490
+                 ->  Nested Loop  (cost=6.12..1620.10 rows=64 width=8) (actual time=0.039..0.521 rows=78.00 loops=18)
+                       Buffers: shared hit=32490
+                       ->  Bitmap Heap Scan on contract_year cy2_1  (cost=5.83..513.60 rows=150 width=12) (actual time=0.035..0.145 rows=460.00 loops=18)
+                             Recheck Cond: (((team_id)::text = (cy.team_id)::text) AND (season = cy.season))
+                             Heap Blocks: exact=7614
+                             Buffers: shared hit=7650
+                             ->  Bitmap Index Scan on ix_contract_year_team_season  (cost=0.00..5.79 rows=150 width=0) (actual time=0.015..0.015 rows=460.00 loops=18)
+                                   Index Cond: (((team_id)::text = (cy.team_id)::text) AND (season = cy.season))
+                                   Index Searches: 18
+                                   Buffers: shared hit=36
+                       ->  Index Scan using contract_pkey on contract c2_1  (cost=0.29..7.38 rows=1 width=4) (actual time=0.001..0.001 rows=0.17 loops=8280)
+                             Index Cond: (contract_id = cy2_1.contract_id)
+                             Filter: (NOT is_synthetic)
+                             Rows Removed by Filter: 1
+                             Index Searches: 8280
+                             Buffers: shared hit=24840
+ Planning:
+   Buffers: shared hit=327
+ Planning Time: 1.281 ms
+ Execution Time: 258.555 ms
+(85 rows)
+
+=== B. Q4, every team (2026) ===
+                                                                                         QUERY PLAN                     
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=24144705.67..24144705.68 rows=1 width=8) (actual time=8208.128..8208.141 rows=1.00 loops=1)
+   Buffers: shared hit=28053770
+   ->  Sort  (cost=24144673.85..24144679.15 rows=2121 width=90) (actual time=8208.084..8208.118 rows=678.00 loops=1)
+         Sort Key: cy.cap_number DESC
+         Sort Method: quicksort  Memory: 40kB
+         Buffers: shared hit=28053770
+         ->  Nested Loop  (cost=0.87..24144556.66 rows=2121 width=90) (actual time=1.596..8207.696 rows=678.00 loops=1)
+               Buffers: shared hit=28053770
+               ->  Nested Loop  (cost=0.59..24143889.45 rows=2121 width=18) (actual time=1.591..8205.076 rows=678.00 loops=1)
+                     Buffers: shared hit=28052413
+                     ->  Index Scan using ix_contract_year_team_season on contract_year cy  (cost=0.29..24135459.23 rows=4962 width=12) (actual time=1.588..8199.636 rows=3432.00 loops=1)
+                           Index Cond: (season = 2026)
+                           Filter: ((cap_number)::numeric > (SubPlan 1))
+                           Rows Removed by Filter: 11667
+                           Index Searches: 61
+                           Buffers: shared hit=28042117
+                           SubPlan 1
+                             ->  Aggregate  (cost=1620.26..1620.27 rows=1 width=32) (actual time=0.542..0.542 rows=1.00 loops=15099)
+                                   Buffers: shared hit=28028057
+                                   ->  Nested Loop  (cost=6.12..1620.10 rows=64 width=8) (actual time=0.039..0.537 rows=79.42 loops=15099)
+                                         Buffers: shared hit=28028057
+                                         ->  Bitmap Heap Scan on contract_year cy2  (cost=5.83..513.60 rows=150 width=12) (actual time=0.036..0.149 rows=472.78 loops=15099)
+                                               Recheck Cond: (((team_id)::text = (cy.team_id)::text) AND (season = cy.season))
+                                               Heap Blocks: exact=6582248
+                                               Buffers: shared hit=6612446
+                                               ->  Bitmap Index Scan on ix_contract_year_team_season  (cost=0.00..5.79 rows=150 width=0) (actual time=0.016..0.016 rows=472.78 loops=15099)
+                                                     Index Cond: (((team_id)::text = (cy.team_id)::text) AND (season = cy.season))
+                                                     Index Searches: 15099
+                                                     Buffers: shared hit=30198
+                                         ->  Index Scan using contract_pkey on contract c2  (cost=0.29..7.38 rows=1 width=4) (actual time=0.001..0.001 rows=0.17 loops=7138537)
+                                               Index Cond: (contract_id = cy2.contract_id)
+                                               Filter: (NOT is_synthetic)
+                                               Rows Removed by Filter: 1
+                                               Index Searches: 7138537
+                                               Buffers: shared hit=21415611
+                     ->  Index Scan using contract_pkey on contract c  (cost=0.29..1.70 rows=1 width=14) (actual time=0.001..0.001 rows=0.20 loops=3432)
+                           Index Cond: (contract_id = cy.contract_id)
+                           Filter: (NOT is_synthetic)
+                           Rows Removed by Filter: 1
+                           Index Searches: 3432
+                           Buffers: shared hit=10296
+               ->  Index Only Scan using player_pkey on player p  (cost=0.29..0.31 rows=1 width=10) (actual time=0.003..0.003 rows=1.00 loops=678)
+                     Index Cond: (player_id = (c.player_id)::text)
+                     Heap Fetches: 0
+                     Index Searches: 678
+                     Buffers: shared hit=1357
+ Planning:
+   Buffers: shared hit=51
+ Planning Time: 0.370 ms
+ Execution Time: 8208.174 ms
+(50 rows)
+
+=== C. player name search, contains ===
+                                                             QUERY PLAN                                                 
+-------------------------------------------------------------------------------------------------------------------------------------
+ Bitmap Heap Scan on player  (cost=30.22..41.50 rows=3 width=23) (actual time=0.725..0.726 rows=1.00 loops=1)
+   Recheck Cond: (full_name ~~* '%mahom%'::text)
+   Heap Blocks: exact=1
+   Buffers: shared hit=8
+   ->  Bitmap Index Scan on ix_player_full_name_trgm  (cost=0.00..30.22 rows=3 width=0) (actual time=0.715..0.715 rows=1.00 loops=1)
+         Index Cond: (full_name ~~* '%mahom%'::text)
+         Index Searches: 1
+         Buffers: shared hit=7
+ Planning:
+   Buffers: shared hit=10
+ Planning Time: 0.802 ms
+ Execution Time: 0.773 ms
+(12 rows)
+
+=== D. player name search, starts with ===
+                                               QUERY PLAN
+--------------------------------------------------------------------------------------------------------
+ Seq Scan on player  (cost=0.00..881.32 rows=153 width=23) (actual time=0.425..5.020 rows=3.00 loops=1)
+   Filter: (lower(full_name) ~~ 'patrick ma%'::text)
+   Rows Removed by Filter: 30685
+   Buffers: shared hit=421
+ Planning:
+   Buffers: shared hit=3
+ Planning Time: 0.026 ms
+ Execution Time: 5.027 ms
+(8 rows)
+
+=== E. Q6, one team (KC 2026) ===
+                                                                                  QUERY PLAN                            
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=4513.25..4513.45 rows=77 width=27) (actual time=1.011..1.013 rows=53.00 loops=1)
+   Sort Key: cy.cap_number DESC NULLS LAST, p.full_name
+   Sort Method: quicksort  Memory: 27kB
+   Buffers: shared hit=2532
+   ->  Nested Loop  (cost=2.25..4510.84 rows=77 width=27) (actual time=0.076..0.993 rows=53.00 loops=1)
+         Buffers: shared hit=2532
+         ->  Nested Loop Left Join  (cost=1.96..3983.96 rows=77 width=23) (actual time=0.071..0.904 rows=53.00 loops=1)
+               Buffers: shared hit=2373
+               ->  Nested Loop Anti Join  (cost=1.13..2242.53 rows=77 width=20) (actual time=0.062..0.620 rows=53.00 loops=1)
+                     Buffers: shared hit=1357
+                     ->  Index Scan using roster_spot_pkey on roster_spot r  (cost=0.29..148.40 rows=93 width=20) (actual time=0.034..0.043 rows=95.00 loops=1)
+                           Index Cond: ((season = 2026) AND ((team_id)::text = 'KC'::text))
+                           Index Searches: 1
+                           Buffers: shared hit=3
+                     ->  Nested Loop  (cost=0.84..22.51 rows=1 width=10) (actual time=0.006..0.006 rows=0.44 loops=95)
+                           Buffers: shared hit=1354
+                           ->  Index Scan using ix_contract_player on contract c2  (cost=0.42..20.99 rows=2 width=14) (actual time=0.002..0.003 rows=3.06 loops=95)
+                                 Index Cond: ((player_id)::text = (r.player_id)::text)
+                                 Filter: (NOT is_synthetic)
+                                 Rows Removed by Filter: 1
+                                 Index Searches: 95
+                                 Buffers: shared hit=479
+                           ->  Index Only Scan using contract_year_pkey on contract_year cy2  (cost=0.42..0.76 rows=1 width=4) (actual time=0.001..0.001 rows=0.14 loops=291)
+                                 Index Cond: ((contract_id = c2.contract_id) AND (season = 2027))
+                                 Heap Fetches: 1
+                                 Index Searches: 291
+                                 Buffers: shared hit=875
+               ->  Nested Loop  (cost=0.84..22.61 rows=1 width=23) (actual time=0.004..0.005 rows=0.68 loops=53)
+                     Buffers: shared hit=1016
+                     ->  Index Scan using ix_contract_player on contract c  (cost=0.42..20.99 rows=2 width=14) (actual time=0.001..0.002 rows=4.21 loops=53)
+                           Index Cond: ((player_id)::text = (r.player_id)::text)
+                           Filter: (NOT is_synthetic)
+                           Rows Removed by Filter: 2
+                           Index Searches: 53
+                           Buffers: shared hit=311
+                     ->  Index Scan using contract_year_pkey on contract_year cy  (cost=0.42..0.81 rows=1 width=17) (actual time=0.001..0.001 rows=0.16 loops=223)
+                           Index Cond: ((contract_id = c.contract_id) AND (season = 2026))
+                           Filter: ((team_id)::text = 'KC'::text)
+                           Index Searches: 223
+                           Buffers: shared hit=705
+         ->  Index Scan using player_pkey on player p  (cost=0.29..6.84 rows=1 width=25) (actual time=0.001..0.001 rows=1.00 loops=53)
+               Index Cond: ((player_id)::text = (r.player_id)::text)
+               Index Searches: 53
+               Buffers: shared hit=159
+ Planning:
+   Buffers: shared hit=103
+ Planning Time: 0.973 ms
+ Execution Time: 1.038 ms
+(48 rows)
+
+=== F. Q6, every team (2026) ===
+                                                                                         QUERY PLAN                     
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=15855.47..15855.48 rows=1 width=8) (actual time=33.428..33.447 rows=1.00 loops=1)
+   Buffers: shared hit=10397
+   ->  Sort  (cost=15817.85..15824.12 rows=2508 width=75) (actual time=33.324..33.390 rows=1760.00 loops=1)
+         Sort Key: cy.cap_number DESC NULLS LAST, p.full_name
+         Sort Method: quicksort  Memory: 115kB
+         Buffers: shared hit=10397
+         ->  Hash Join  (cost=12892.06..15676.24 rows=2508 width=75) (actual time=22.289..32.819 rows=1760.00 loops=1)
+               Hash Cond: ((r.player_id)::text = (p.player_id)::text)
+               Buffers: shared hit=10397
+               ->  Hash Anti Join  (cost=11780.58..14558.18 rows=2508 width=19) (actual time=17.082..27.191 rows=1760.00 loops=1)
+                     Hash Cond: ((r.player_id)::text = (c2.player_id)::text)
+                     Buffers: shared hit=9976
+                     ->  Hash Right Join  (cost=4685.35..7423.30 rows=3041 width=19) (actual time=5.270..15.193 rows=3053.00 loops=1)
+                           Hash Cond: (((c.player_id)::text = (r.player_id)::text) AND ((cy.team_id)::text = (r.team_id)::text))
+                           Buffers: shared hit=5137
+                           ->  Hash Join  (cost=4526.23..7230.76 rows=6364 width=23) (actual time=4.708..14.107 rows=2541.00 loops=1)
+                                 Hash Cond: (c.contract_id = cy.contract_id)
+                                 Buffers: shared hit=5120
+                                 ->  Seq Scan on contract c  (cost=0.00..2572.91 rows=50142 width=14) (actual time=0.005..6.076 rows=50594.00 loops=1)
+                                       Filter: (NOT is_synthetic)
+                                       Rows Removed by Filter: 66697
+                                       Buffers: shared hit=1400
+                                 ->  Hash  (cost=4340.15..4340.15 rows=14886 width=17) (actual time=4.688..4.689 rows=15099.00 loops=1)
+                                       Buckets: 16384  Batches: 1  Memory Usage: 862kB
+                                       Buffers: shared hit=3720
+                                       ->  Bitmap Heap Scan on contract_year cy  (cost=253.08..4340.15 rows=14886 width=17) (actual time=0.851..3.598 rows=15099.00 loops=1)
+                                             Recheck Cond: (season = 2026)
+                                             Heap Blocks: exact=3588
+                                             Buffers: shared hit=3720
+                                             ->  Bitmap Index Scan on ix_contract_year_team_season  (cost=0.00..249.36 rows=14886 width=0) (actual time=0.557..0.557 rows=15099.00 loops=1)
+                                                   Index Cond: (season = 2026)
+                                                   Index Searches: 61
+                                                   Buffers: shared hit=132
+                           ->  Hash  (cost=113.51..113.51 rows=3041 width=16) (actual time=0.556..0.556 rows=3053.00 loops=1)
+                                 Buckets: 4096  Batches: 1  Memory Usage: 181kB
+                                 Buffers: shared hit=17
+                                 ->  Index Only Scan using roster_spot_pkey on roster_spot r  (cost=0.29..113.51 rows=3041 width=16) (actual time=0.053..0.256 rows=3053.00 loops=1)
+                                       Index Cond: (season = 2026)
+                                       Heap Fetches: 0
+                                       Index Searches: 1
+                                       Buffers: shared hit=17
+                     ->  Hash  (cost=7045.85..7045.85 rows=3950 width=10) (actual time=11.706..11.708 rows=1295.00 loops=1)
+                           Buckets: 4096  Batches: 1  Memory Usage: 87kB
+                           Buffers: shared hit=4839
+                           ->  Hash Join  (cost=4341.32..7045.85 rows=3950 width=10) (actual time=3.116..11.566 rows=1295.00 loops=1)
+                                 Hash Cond: (c2.contract_id = cy2.contract_id)
+                                 Buffers: shared hit=4839
+                                 ->  Seq Scan on contract c2  (cost=0.00..2572.91 rows=50142 width=14) (actual time=0.007..6.012 rows=50594.00 loops=1)
+                                       Filter: (NOT is_synthetic)
+                                       Rows Removed by Filter: 66697
+                                       Buffers: shared hit=1400
+                                 ->  Hash  (cost=4225.83..4225.83 rows=9239 width=4) (actual time=3.097..3.098 rows=9552.00 loops=1)
+                                       Buckets: 16384  Batches: 1  Memory Usage: 464kB
+                                       Buffers: shared hit=3439
+                                       ->  Bitmap Heap Scan on contract_year cy2  (cost=209.34..4225.83 rows=9239 width=4) (actual time=0.706..2.535 rows=9552.00 loops=1)
+                                             Recheck Cond: (season = 2027)
+                                             Heap Blocks: exact=3353
+                                             Buffers: shared hit=3439
+                                             ->  Bitmap Index Scan on ix_contract_year_team_season  (cost=0.00..207.04 rows=9239 width=0) (actual time=0.429..0.429 rows=9552.00 loops=1)
+                                                   Index Cond: (season = 2027)
+                                                   Index Searches: 38
+                                                   Buffers: shared hit=86
+               ->  Hash  (cost=727.88..727.88 rows=30688 width=23) (actual time=5.125..5.126 rows=30688.00 loops=1)
+                     Buckets: 32768  Batches: 1  Memory Usage: 1952kB
+                     Buffers: shared hit=421
+                     ->  Seq Scan on player p  (cost=0.00..727.88 rows=30688 width=23) (actual time=0.005..1.603 rows=30688.00 loops=1)
+                           Buffers: shared hit=421
+ Planning:
+   Buffers: shared hit=32
+ Planning Time: 0.792 ms
+ Execution Time: 33.490 ms
+(71 rows)
+
+=== G. Q2, top 5 cap hits by position (2026) ===
+                                                                                            QUERY PLAN                  
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=9350.46..9350.47 rows=1 width=8) (actual time=20.974..20.978 rows=1.00 loops=1)
+   Buffers: shared hit=5541
+   ->  Incremental Sort  (cost=8772.52..9271.06 rows=6352 width=47) (actual time=20.800..20.970 rows=130.00 loops=1)
+         Sort Key: ranked."position", ranked.pos_rank, ranked.full_name
+         Presorted Key: ranked."position"
+         Full-sort Groups: 4  Sort Method: quicksort  Average Memory: 26kB  Peak Memory: 26kB
+         Buffers: shared hit=5541
+         ->  Subquery Scan on ranked  (cost=8759.44..8949.98 rows=6352 width=47) (actual time=20.708..20.936 rows=130.00 loops=1)
+               Buffers: shared hit=5541
+               ->  WindowAgg  (cost=8759.44..8886.46 rows=6352 width=47) (actual time=20.707..20.927 rows=130.00 loops=1)
+                     Window: w1 AS (PARTITION BY p."position" ORDER BY cy.cap_number ROWS UNBOUNDED PRECEDING)
+                     Run Condition: (rank() OVER w1 <= 5)
+                     Storage: Memory  Maximum Storage: 17kB
+                     Buffers: shared hit=5541
+                     ->  Sort  (cost=8759.42..8775.30 rows=6352 width=23) (actual time=20.455..20.537 rows=2541.00 loops=1)
+                           Sort Key: p."position", cy.cap_number DESC
+                           Sort Method: quicksort  Memory: 219kB
+                           Buffers: shared hit=5541
+                           ->  Hash Join  (cost=5636.96..8358.20 rows=6352 width=23) (actual time=9.817..19.437 rows=2541.00 loops=1)
+                                 Hash Cond: ((c.player_id)::text = (p.player_id)::text)
+                                 Buffers: shared hit=5541
+                                 ->  Hash Join  (cost=4526.23..7230.76 rows=6364 width=18) (actual time=4.329..13.470 rows=2541.00 loops=1)
+                                       Hash Cond: (c.contract_id = cy.contract_id)
+                                       Buffers: shared hit=5120
+                                       ->  Seq Scan on contract c  (cost=0.00..2572.91 rows=50142 width=14) (actual time=0.007..5.902 rows=50594.00 loops=1)
+                                             Filter: (NOT is_synthetic)
+                                             Rows Removed by Filter: 66697
+                                             Buffers: shared hit=1400
+                                       ->  Hash  (cost=4340.15..4340.15 rows=14886 width=12) (actual time=4.307..4.308 rows=15099.00 loops=1)
+                                             Buckets: 16384  Batches: 1  Memory Usage: 777kB
+                                             Buffers: shared hit=3720
+                                             ->  Bitmap Heap Scan on contract_year cy  (cost=253.08..4340.15 rows=14886 width=12) (actual time=0.840..3.359 rows=15099.00 loops=1)
+                                                   Recheck Cond: (season = 2026)
+                                                   Heap Blocks: exact=3588
+                                                   Buffers: shared hit=3720
+                                                   ->  Bitmap Index Scan on ix_contract_year_team_season  (cost=0.00..249.36 rows=14886 width=0) (actual time=0.561..0.561 rows=15099.00 loops=1)
+                                                         Index Cond: (season = 2026)
+                                                         Index Searches: 61
+                                                         Buffers: shared hit=132
+                                 ->  Hash  (cost=727.88..727.88 rows=30628 width=25) (actual time=5.474..5.474 rows=30628.00 loops=1)
+                                       Buckets: 32768  Batches: 1  Memory Usage: 2035kB
+                                       Buffers: shared hit=421
+                                       ->  Seq Scan on player p  (cost=0.00..727.88 rows=30628 width=25) (actual time=0.007..1.958 rows=30628.00 loops=1)
+                                             Filter: ("position" IS NOT NULL)
+                                             Rows Removed by Filter: 60
+                                             Buffers: shared hit=421
+ Planning:
+   Buffers: shared hit=36
+ Planning Time: 0.826 ms
+ Execution Time: 21.081 ms
+(50 rows)
