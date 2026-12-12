@@ -1,0 +1,71 @@
+Pager usage is off.
+SET
+
+=== Q4 for KC 2026, WITH ix_contract_year_team_season ===
+                                                              QUERY PLAN                                                               
+---------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate (actual time=317.677..317.679 rows=1 loops=1)
+   ->  Nested Loop (actual time=66.076..317.669 rows=18 loops=1)
+         ->  Index Scan using ix_contract_year_team_season on contract_year cy (actual time=66.053..317.527 rows=91 loops=1)
+               Index Cond: (((team_id)::text = 'KC'::text) AND (season = 2026))
+               Filter: ((cap_number)::numeric > (SubPlan 1))
+               Rows Removed by Filter: 369
+               SubPlan 1
+                 ->  Aggregate (actual time=0.687..0.687 rows=1 loops=460)
+                       ->  Nested Loop (actual time=0.042..0.683 rows=78 loops=460)
+                             ->  Bitmap Heap Scan on contract_year cy2 (actual time=0.037..0.257 rows=460 loops=460)
+                                   Recheck Cond: (((team_id)::text = (cy.team_id)::text) AND (season = cy.season))
+                                   Heap Blocks: exact=194580
+                                   ->  Bitmap Index Scan on ix_contract_year_team_season (actual time=0.017..0.017 rows=460 loops=460)
+                                         Index Cond: (((team_id)::text = (cy.team_id)::text) AND (season = cy.season))
+                             ->  Index Scan using contract_pkey on contract c2 (actual time=0.001..0.001 rows=0 loops=211600)
+                                   Index Cond: (contract_id = cy2.contract_id)
+                                   Filter: (NOT is_synthetic)
+                                   Rows Removed by Filter: 1
+         ->  Index Scan using contract_pkey on contract c (actual time=0.001..0.001 rows=0 loops=91)
+               Index Cond: (contract_id = cy.contract_id)
+               Filter: (NOT is_synthetic)
+               Rows Removed by Filter: 1
+ Planning Time: 8.304 ms
+ Execution Time: 317.815 ms
+(24 rows)
+
+BEGIN
+DROP INDEX
+
+=== Same query, index dropped (inside a transaction) ===
+                                                             QUERY PLAN                                                             
+------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate (actual time=4570.240..4570.244 rows=1 loops=1)
+   ->  Nested Loop (actual time=4317.315..4570.222 rows=18 loops=1)
+         Join Filter: (cy.contract_id = c.contract_id)
+         Rows Removed by Join Filter: 4602569
+         ->  Seq Scan on contract c (actual time=0.444..19.882 rows=50594 loops=1)
+               Filter: (NOT is_synthetic)
+               Rows Removed by Filter: 66697
+         ->  Materialize (actual time=0.001..0.087 rows=91 loops=50594)
+               ->  Index Scan using contract_year_pkey on contract_year cy (actual time=57.228..4270.744 rows=91 loops=1)
+                     Index Cond: (season = 2026)
+                     Filter: (((team_id)::text = 'KC'::text) AND ((cap_number)::numeric > (SubPlan 1)))
+                     Rows Removed by Filter: 15008
+                     SubPlan 1
+                       ->  Aggregate (actual time=9.207..9.207 rows=1 loops=460)
+                             ->  Nested Loop (actual time=0.437..9.195 rows=78 loops=460)
+                                   ->  Seq Scan on contract_year cy2 (actual time=0.428..8.498 rows=460 loops=460)
+                                         Filter: (((team_id)::text = (cy.team_id)::text) AND (season = cy.season))
+                                         Rows Removed by Filter: 243967
+                                   ->  Index Scan using contract_pkey on contract c2 (actual time=0.001..0.001 rows=0 loops=211600)
+                                         Index Cond: (contract_id = cy2.contract_id)
+                                         Filter: (NOT is_synthetic)
+                                         Rows Removed by Filter: 1
+ Planning Time: 0.223 ms
+ Execution Time: 4570.269 ms
+(24 rows)
+
+ROLLBACK
+
+=== After ROLLBACK, the index is back ===
+          indexname           
+------------------------------
+ ix_contract_year_team_season
+(1 row)
