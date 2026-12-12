@@ -1,0 +1,53 @@
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+*:Zone.Identifier
+
+# Editors / IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# Secrets / environment
+.env
+.env.*
+!.env.example
+.pgpass
+app/db.properties
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Node
+node_modules/
+
+# Java (in case the app layer is Java)
+*.class
+target/
+build/
+out/
+
+# PostgreSQL dumps, logs and local data dirs
+*.dump
+*.backup
+*.log
+pgdata/
+
+# Scratch
+tmp/
+*.tmp
+
+# Personal notes and local Claude instructions
+for-me/
+demo/
+CLAUDE.md

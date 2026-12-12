@@ -1,0 +1,91 @@
+alias,first_season,last_season,team_id,note
+ARI,1900,,ARI,nflverse abbreviation
+ATL,1900,,ATL,nflverse abbreviation
+BAL,1996,,BAL,nflverse abbreviation (Ravens founded 1996)
+BUF,1900,,BUF,nflverse abbreviation
+CAR,1900,,CAR,nflverse abbreviation
+CHI,1900,,CHI,nflverse abbreviation
+CIN,1900,,CIN,nflverse abbreviation
+CLE,1900,,CLE,nflverse abbreviation
+DAL,1900,,DAL,nflverse abbreviation
+DEN,1900,,DEN,nflverse abbreviation
+DET,1900,,DET,nflverse abbreviation
+GB,1900,,GB,nflverse abbreviation
+HOU,2002,,HOU,nflverse abbreviation (Texans founded 2002)
+IND,1900,,IND,nflverse abbreviation
+JAX,1900,,JAX,nflverse abbreviation
+KC,1900,,KC,nflverse abbreviation
+LA,1900,,LA,nflverse abbreviation (Rams)
+LAC,1900,,LAC,nflverse abbreviation
+LV,1900,,LV,nflverse abbreviation
+MIA,1900,,MIA,nflverse abbreviation
+MIN,1900,,MIN,nflverse abbreviation
+NE,1900,,NE,nflverse abbreviation
+NO,1900,,NO,nflverse abbreviation
+NYG,1900,,NYG,nflverse abbreviation
+NYJ,1900,,NYJ,nflverse abbreviation
+PHI,1900,,PHI,nflverse abbreviation
+PIT,1900,,PIT,nflverse abbreviation
+SEA,1900,,SEA,nflverse abbreviation
+SF,1900,,SF,nflverse abbreviation
+TB,1900,,TB,nflverse abbreviation
+TEN,1900,,TEN,nflverse abbreviation
+WAS,1900,,WAS,nflverse abbreviation
+OAK,1900,2019,LV,Oakland Raiders relocated to Las Vegas for 2020
+SD,1900,2016,LAC,San Diego Chargers relocated to Los Angeles for 2017
+STL,1988,2015,LA,St. Louis Rams (1995-2015) relocated to Los Angeles for 2016
+STL,1900,1987,ARI,St. Louis Cardinals (PFR draft code) moved to Phoenix for 1988
+BAL,1900,1983,IND,Baltimore Colts (PFR draft code) moved to Indianapolis for 1984
+HOU,1900,1996,TEN,Houston Oilers (PFR draft code) moved to Tennessee for 1997
+LAR,1900,,LA,OTC / PFR abbreviation for the Rams
+LVR,1900,,LV,PFR code
+SDG,1900,,LAC,PFR code
+RAI,1900,,LV,PFR code (Los Angeles Raiders 1982-1994)
+RAM,1900,,LA,PFR code (Los Angeles Rams 1946-1994)
+PHO,1900,,ARI,PFR code (Phoenix Cardinals 1988-1993)
+GNB,1900,,GB,PFR code
+KAN,1900,,KC,PFR code
+NOR,1900,,NO,PFR code
+NWE,1900,,NE,PFR code
+SFO,1900,,SF,PFR code
+TAM,1900,,TB,PFR code
+ARZ,1900,,ARI,NFL GSIS code seen in nflverse rosters
+BLT,1900,,BAL,NFL GSIS code seen in nflverse rosters
+CLV,1900,,CLE,NFL GSIS code seen in nflverse rosters
+HST,1900,,HOU,NFL GSIS code seen in nflverse rosters
+Cardinals,1900,,ARI,OverTheCap nickname
+Falcons,1900,,ATL,OverTheCap nickname
+Ravens,1900,,BAL,OverTheCap nickname
+Bills,1900,,BUF,OverTheCap nickname
+Panthers,1900,,CAR,OverTheCap nickname
+Bears,1900,,CHI,OverTheCap nickname
+Bengals,1900,,CIN,OverTheCap nickname
+Browns,1900,,CLE,OverTheCap nickname
+Cowboys,1900,,DAL,OverTheCap nickname
+Broncos,1900,,DEN,OverTheCap nickname
+Lions,1900,,DET,OverTheCap nickname
+Packers,1900,,GB,OverTheCap nickname
+Texans,1900,,HOU,OverTheCap nickname
+Colts,1900,,IND,OverTheCap nickname
+Jaguars,1900,,JAX,OverTheCap nickname
+Chiefs,1900,,KC,OverTheCap nickname
+Rams,1900,,LA,OverTheCap nickname (St. Louis 1995-2015 and Los Angeles)
+Chargers,1900,,LAC,OverTheCap nickname (San Diego until 2016)
+Raiders,1900,,LV,OverTheCap nickname (Oakland until 2019)
+Dolphins,1900,,MIA,OverTheCap nickname
+Vikings,1900,,MIN,OverTheCap nickname
+Patriots,1900,,NE,OverTheCap nickname
+Saints,1900,,NO,OverTheCap nickname
+Giants,1900,,NYG,OverTheCap nickname
+Jets,1900,,NYJ,OverTheCap nickname
+Eagles,1900,,PHI,OverTheCap nickname
+Steelers,1900,,PIT,OverTheCap nickname
+Seahawks,1900,,SEA,OverTheCap nickname
+49ers,1900,,SF,OverTheCap nickname
+Buccaneers,1900,,TB,OverTheCap nickname
+Titans,1900,,TEN,OverTheCap nickname
+Oilers,1900,,TEN,OverTheCap nickname (Houston/Tennessee Oilers through 1998)
+Commanders,1900,,WAS,OverTheCap nickname
+Redskins,1900,,WAS,OverTheCap historical nickname
+Washington,1900,,WAS,OverTheCap historical nickname (Washington Football Team 2020-2021)
+SL,1900,,LA,NFL GSIS code for the St. Louis Rams seen in nflverse rosters

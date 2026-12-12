@@ -1,0 +1,5 @@
+# Copy this to app/db.properties (that file is gitignored) and fill in your login.
+# NFLCAP_URL, NFLCAP_USER and NFLCAP_PASSWORD override these if they're set.
+url=jdbc:postgresql://localhost:5432/nflcap_dev
+user=
+password=
